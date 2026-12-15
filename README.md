@@ -1,130 +1,29 @@
-# Interactive Portfolio
+# Sai Kiran — Portfolio
 
-A modern, interactive portfolio website deployed on Vercel with automatic updates on every push.
+Static portfolio site deployed on Vercel (auto-deploys on every push to `main`).
 
-## Features
+## Structure
 
-- ⚡ Fast performance with Next.js 14
-- 🚀 Automatic deployment with Vercel
-- 📱 Responsive design
-- 🎨 Interactive room experience
-- 🔄 Auto-deploy on git push
+```
+public/
+  index.html      Portfolio (single compiled page)
+  videos/         Preview clip (.mp4) + poster (.webp) for each project card
+  roofing/        Summit Ridge Roofing: demo lead-generation site (static build)
+  tree/           Greenline Tree Co.: demo lead-generation site (static build)
+```
 
-## Getting Started
+`vercel.json` serves `public/` as-is: no build step.
 
-### Local Development
+## Notes
+
+- The roofing and tree demos here are static builds. Their quote form and AI chat need the serverless backend
+  (Resend + Anthropic keys) from each project's own source to actually send leads; here they show the
+  "call us" fallback. The roofing storm check reads public NWS data directly from the browser.
+- Other project cards link to their hosted demos.
+- The previous "A room for my ideas" 3D site is in this repo's Git history (commit `c3cf9f2` and earlier).
+
+## Run locally
 
 ```bash
-# Install dependencies
-npm install
-
-# Run development server
-npm run dev
-
-# Open http://localhost:3000 in your browser
+npm start   # serves public/ on http://localhost:8080
 ```
-
-### Build for Production
-
-```bash
-# Build the project
-npm run build
-
-# Start production server
-npm start
-```
-
-## Deployment with Vercel
-
-### Initial Setup
-
-1. **Push to GitHub**
-   ```bash
-   git remote add origin <your-github-repo-url>
-   git branch -M main
-   git push -u origin main
-   ```
-
-2. **Deploy on Vercel**
-   - Go to [vercel.com](https://vercel.com)
-   - Click "New Project"
-   - Import your GitHub repository
-   - Vercel will auto-detect Next.js settings
-   - Click "Deploy"
-
-3. **Enable Auto-Deploy**
-   - Vercel automatically deploys on every push to `main` branch
-   - No additional setup needed!
-
-### Deploy via CLI
-
-```bash
-# Install Vercel CLI
-npm install -g vercel
-
-# Deploy
-vercel
-
-# For production
-vercel --prod
-```
-
-## Project Structure
-
-```
-portfolio/
-├── app/                 # Next.js app directory
-│   ├── layout.tsx      # Root layout
-│   ├── page.tsx        # Home page (redirects to /portfolio)
-│   ├── portfolio/      # Portfolio page
-│   ├── globals.css     # Global styles
-├── public/             # Static files (portfolio assets)
-│   ├── index.html      # Portfolio app
-│   ├── assets/         # JS and CSS files
-│   └── images/         # Images
-├── package.json        # Dependencies
-├── next.config.js      # Next.js configuration
-├── vercel.json         # Vercel deployment config
-└── README.md           # This file
-```
-
-## Updates
-
-To update the portfolio:
-
-1. Make changes locally
-2. Test with `npm run dev`
-3. Commit changes
-4. Push to GitHub
-5. Vercel automatically deploys!
-
-```bash
-git add .
-git commit -m "Update portfolio content"
-git push origin main
-```
-
-## Environment Variables
-
-Create a `.env.local` file if needed (not required for this portfolio):
-
-```
-# Example
-NEXT_PUBLIC_SITE_URL=https://yourdomain.com
-```
-
-## Performance
-
-- Lighthouse Score: 90+
-- Page load time: < 2s
-- Optimized assets and caching
-
-## License
-
-MIT
-
-## Author
-
-Sai Kiran  
-[Your Website]  
-[Your Email]
