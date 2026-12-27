@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halden Gym | Concept website by Sai Kiran</title>
+<meta name="description" content="Concept gym website with real-time 3D: an athlete lit by your cursor, a scroll story in dust, and a membership card with your name on it.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Halden Gym | Concept website by Sai Kiran">
+<meta property="og:description" content="Concept gym website with real-time 3D: an athlete lit by your cursor, a scroll story in dust, and a membership card with your name on it.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tallapureddysaikiran.site/videos/halden.webp">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#f5f5f7;--soft:#b8b8bd;--panel:#161618;--red:#d8121f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 -apple-system,'SF Pro Display',Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,p{margin:0;text-wrap:balance}h1,h2{font-weight:680;letter-spacing:-.045em;line-height:1}
+[class*=ln-mask]{margin-bottom:-.16em}.ln{padding-bottom:.16em}
+h2{font-size:clamp(42px,6vw,88px)}
+a{color:inherit;text-decoration:none}img,canvas{display:block}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.pill{display:inline-block;height:54px;line-height:54px;padding:0 28px;border-radius:27px;font-size:18px;font-weight:600;background:var(--red);color:#fff;white-space:nowrap;touch-action:manipulation}
+.pill.white{background:var(--ink);color:#000}.pill:active{filter:brightness(.86)}
+.glass{background:rgba(40,40,43,.62);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 .5px 0 rgba(255,255,255,.28),0 10px 36px rgba(0,0,0,.45)}
+section{scroll-margin-top:90px}
+@media (prefers-reduced-transparency:reduce){.glass{background:#1d1d1f;backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+</head>
+<body>
+<style>
+.nav{position:fixed;z-index:20;top:14px;left:50%;transform:translateX(-50%);width:min(720px,calc(100% - 28px));height:56px;border-radius:28px;padding:0 6px 0 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.nav b{font-size:20px;font-weight:650;letter-spacing:-.02em;line-height:44px}.nav nav{display:flex;gap:30px;font-size:15px;font-weight:500}.nav nav a{padding:12px 0}
+.nav .pill{height:44px;line-height:44px;font-size:15px;padding:0 20px}
+@media(max-width:760px){.nav nav{display:none}}
+</style>
+<header class="nav glass"><a href="#top"><b>Halden</b></a><nav aria-label="Main"><a href="#coaching">Coaching</a><a href="#training">Training</a><a href="#membership">Membership</a></nav><button class="pill white" data-book>Book a visit</button></header>
+
+<style>
+.stage{position:relative}.pin{position:relative;overflow:hidden}
+.gl{display:none}
+.a{position:relative;height:100svh;min-height:640px;text-align:center;overflow:hidden}
+.a .t{position:relative;z-index:3;padding:max(104px,14.5svh) 20px 0}
+.a h1{font-size:clamp(54px,8.4vw,128px)}.a .t p{margin:18px auto 0;font-size:clamp(19px,1.7vw,24px);line-height:1.35;font-weight:500;color:var(--soft)}
+.ia{position:absolute;left:50%;top:29svh;width:min(1360px,104vw,142svh);aspect-ratio:3/2;transform:translateX(-50%)}
+.a::after{content:"";position:absolute;inset:auto 0 0;height:230px;background:linear-gradient(transparent,#000)}
+.go{position:absolute;z-index:4;inset:auto 0 max(34px,5svh);display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:0 20px}
+.mid{padding:12vh 24px;max-width:1100px;margin:auto}.mid p{font-size:clamp(46px,8vw,120px);line-height:1;font-weight:680;letter-spacing:-.045em;padding:10px 0}
+.b{position:relative;min-height:100svh;display:flex;align-items:center;max-width:1288px;margin:auto;padding:90px 24px}
+.b .c{position:relative;z-index:3;max-width:560px}.b .c p{margin-top:22px;font-size:21px;line-height:1.42;color:var(--soft);max-width:440px}
+.ib{position:absolute;right:24px;bottom:0;height:min(88svh,860px);aspect-ratio:1100/1419}
+.live .stage{height:520vh}.live .pin{position:sticky;top:0;height:100svh}.live .gl{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.live .a,.live .mid,.live .b{position:absolute;inset:0;max-width:none;height:100%;min-height:0}.live .a,.live .mid{pointer-events:none}.live .a.on .go{pointer-events:auto}
+.live .a::after{z-index:2}.live .ia,.live .ib{visibility:hidden}
+.live .mid{z-index:3;display:grid;place-items:center;text-align:center;padding:0 20px}.live .mid p{grid-area:1/1;opacity:0}
+.live .b{z-index:3;max-width:1288px;margin:auto;pointer-events:none}.live .b.on{pointer-events:auto}.live .b .c{opacity:0}
+@media(max-width:860px){.ia{width:178vw;top:37svh}.b{align-items:flex-end;padding-bottom:7svh}.b .c h2{font-size:46px}.b .c p{font-size:18px;margin-top:14px}.b::before{content:"";position:absolute;z-index:2;inset:45% -24px 0;background:linear-gradient(transparent,#000 58%)}.ib{height:auto;width:min(96vw,60svh);right:50%;transform:translateX(50%);bottom:auto;top:84px}}
+</style>
+<main id="top">
+<section class="stage" id="coaching-start">
+<div class="pin">
+<canvas class="gl" aria-hidden="true"></canvas>
+<div class="a on"><div class="t"><h1>The work shows.</h1><p>Coached strength training, for every level.</p></div><img class="ia" src="img/hero.webp" alt="Bodybuilder seen from behind, flexing both arms against black"><div class="go"><button class="pill" data-book data-pull>Book a free visit</button><a class="pill glass" href="#membership">See membership</a></div></div>
+<div class="mid"><p>You turn up.</p><p>We watch every rep.</p><p>You leave stronger.</p></div>
+<div class="b" id="coaching"><div class="c"><h2>A coach on every set.</h2><p>They write your plan, check your form while you lift and tell you when it’s time to go heavier.</p></div><img class="ib" src="img/athlete.webp" alt="Bodybuilder with his hands behind his head, looking down"></div>
+</div>
+</section>
+
+<style>
+.rail{padding:clamp(90px,11vw,150px) 0;overflow:clip}.rail h2{max-width:1240px;margin:0 auto;padding:0 24px}
+.scroller{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:44px;padding:0 max(24px,calc((100vw - 1192px)/2))}.scroller::-webkit-scrollbar{display:none}
+.cards{display:flex;gap:22px;width:max-content}
+.card{position:relative;flex:none;margin:0;width:min(78vw,430px);aspect-ratio:10/13;border-radius:32px;overflow:hidden;background:var(--panel);scroll-snap-align:center}
+.card img,.card canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card figcaption{position:absolute;inset:auto 0 0;padding:120px 28px 28px;background:linear-gradient(transparent,rgba(0,0,0,.88) 62%);color:#d9d9dd}
+.card strong{display:block;font-size:32px;line-height:1.1;font-weight:660;letter-spacing:-.03em;color:#fff;margin-bottom:8px}
+@media(min-width:861px){.wide .rail{height:100svh;min-height:680px;padding:0;display:flex;flex-direction:column;justify-content:center}.wide .rail h2{width:100%}.wide .scroller{overflow:visible;scroll-snap-type:none}.wide .card{width:min(46vw,calc((100svh - 300px)/1.3),520px)}}
+</style>
+<section class="rail" id="training"><h2 data-split>Train your way.</h2>
+<div class="scroller" tabindex="0" role="group" aria-label="Ways to train"><div class="cards">
+<figure class="card" data-img="t1"><img src="img/t1.webp" alt="Man seated with a heavy dumbbell on each knee"><figcaption><strong>Strength</strong>Low reps, long rests, more weight each week.</figcaption></figure>
+<figure class="card" data-img="t2"><img src="img/t2.webp" alt="Man doing a pull-up, seen from behind"><figcaption><strong>Bodyweight</strong>Pull-ups, dips and control, from your first one up.</figcaption></figure>
+<figure class="card" data-img="t3"><img src="img/t3.webp" alt="Man curling a dumbbell in a gym"><figcaption><strong>Muscle</strong>Every muscle twice a week, with time to grow.</figcaption></figure>
+<figure class="card" data-img="t4"><img src="img/t4.webp" alt="Man standing with his arms crossed"><figcaption><strong>One to one</strong>A coach to yourself, and a plan written for you.</figcaption></figure>
+</div></div></section>
+
+<style>
+.join{max-width:1240px;margin:0 auto;padding:clamp(60px,8vw,110px) 24px clamp(100px,12vw,170px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:56px 72px;align-items:center}
+.scene{perspective:1300px;padding:24px 0;touch-action:pan-y}
+.pass{position:relative;width:min(100%,500px);aspect-ratio:1.586;margin:auto;transform-style:preserve-3d;--x:50%;--y:20%}
+.pass i,.face{position:absolute;inset:0;border-radius:24px}.pass i{background:#5d070d}
+.face{overflow:hidden;padding:7% 7.5%;display:flex;flex-direction:column;justify-content:space-between;backface-visibility:hidden;background:radial-gradient(60% 90% at var(--x) var(--y),rgba(255,255,255,.34),rgba(255,255,255,0) 60%),repeating-linear-gradient(100deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),linear-gradient(125deg,#e01b28,#8e0a13 58%,#5a060c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);transform:translateZ(5px)}
+.back{transform:rotateY(180deg) translateZ(5px);background:linear-gradient(125deg,#2b2b2e,#0d0d0e)}
+.face b{font-size:clamp(24px,3.2vw,34px);letter-spacing:-.04em;font-weight:680;line-height:1}
+.face .who{font-size:clamp(23px,3vw,34px);line-height:1.1;font-weight:600;letter-spacing:-.025em;color:#fff;text-shadow:0 1px 0 rgba(255,255,255,.25),0 -1px 1px rgba(0,0,0,.5);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-bottom:3px}
+.face .pl{font-weight:600;color:#fff}
+.join label{display:block;margin:30px 0 8px;font-weight:600}.field{width:100%;max-width:420px;height:54px;border:1px solid #77777d;border-radius:14px;background:#1d1d1f;padding:0 16px}
+.seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);width:min(420px,100%);margin-top:20px;padding:4px;border-radius:27px;background:#2a2a2d}
+.seg span{position:absolute;inset:4px auto 4px 4px;width:calc((100% - 8px)/3);border-radius:23px;background:#636368}.seg button{position:relative;height:46px;background:none;padding:0;font-size:16px;font-weight:600}
+.price{margin:28px 0 6px;font-size:clamp(48px,5.6vw,76px);line-height:1;font-weight:680;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.note{color:var(--soft);margin-bottom:26px}
+</style>
+<section class="join" id="membership">
+<div class="scene" data-scene><div class="pass" data-pass aria-hidden="true"><i style="transform:translateZ(-5px)"></i><i style="transform:translateZ(-2.5px)"></i><i></i><i style="transform:translateZ(2.5px)"></i><div class="face"><b>Halden</b><div><div class="who" data-who>Your name</div><div class="pl" data-pl>Monthly member</div></div></div><div class="face back"><b>Halden</b><div class="pl">Everything included</div></div></div></div>
+<div><h2 data-split>Put your name on it.</h2>
+<label for="cardname">Name on the card</label><input class="field" id="cardname" maxlength="26" autocomplete="off" placeholder="Your name">
+<div class="seg" role="group" aria-label="Pay"><span data-thumb aria-hidden="true"></span><button data-term="0" aria-pressed="true">Monthly</button><button data-term="1" aria-pressed="false">Quarterly</button><button data-term="2" aria-pressed="false">Yearly</button></div>
+<div class="price" data-price aria-live="polite">₹2,499</div><p class="note"><span data-per>each month, stop any time</span><br>Open gym, every class and a plan from your coach. Sample prices.</p>
+<button class="pill" data-book data-pull>Try it free first</button></div>
+</section>
+
+<style>
+.end{position:relative;text-align:center;padding:clamp(120px,17vw,240px) 24px;background:var(--red);overflow:hidden}
+.end h2{font-size:clamp(56px,11.5vw,184px)}.end p{margin:24px auto 34px;font-size:21px;max-width:440px;color:#fff;font-weight:500}
+footer{max-width:1240px;margin:auto;padding:30px 24px 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 32px;font-size:15px;color:#a5a5aa}
+</style>
+<section class="end"><h2 data-split>Come and lift something.</h2><p>Your first visit is free. Bring shoes and water. A coach meets you at the door.</p><button class="pill white" data-book data-pull>Book a free visit</button></section>
+</main>
+<footer><span>Halden is a sample gym</span><span>Your address, hours and phone number go here</span></footer>
+
+<style>
+.sheet{border:0;padding:0;margin:auto auto 0;width:100%;max-width:540px;background:none;color:var(--ink);overflow:visible}.sheet::backdrop{background:rgba(0,0,0,var(--dim,.6))}
+.panel{background:#1d1d1f;border-radius:34px 34px 0 0;padding:0 28px 94px;margin-bottom:-60px;box-shadow:inset 0 .5px 0 rgba(255,255,255,.22)}
+.grab{display:flex;justify-content:center;padding:12px 0 20px;touch-action:none;cursor:grab}.grab::before{content:"";width:40px;height:5px;border-radius:3px;background:#6e6e73}
+.panel header{display:flex;justify-content:space-between;gap:16px}.panel h2{font-size:34px;line-height:1.1}
+.x{flex:none;width:44px;height:44px;border-radius:50%;background:#38383c;font-size:24px;line-height:1;padding:0}
+.panel form{display:grid;gap:14px;margin-top:22px}.panel label{display:grid;gap:6px;font-weight:550}.panel .field{max-width:none;background:#2a2a2d}.panel .ok{margin:16px 0 24px;font-size:19px;color:#d6d6da}
+</style>
+<dialog class="sheet" aria-label="Book a free visit"><div class="panel"><div class="grab"></div><header><h2 data-st>Your first visit is free</h2><button class="x" data-close aria-label="Close">×</button></header>
+<form><label for="bn">Name<input class="field" id="bn" required autocomplete="name"></label><label for="bp">Phone or WhatsApp<input class="field" id="bp" type="tel" required autocomplete="tel"></label><label for="bw">When suits you?<select class="field" id="bw"><option>Early morning</option><option>Midday</option><option>Evening</option><option>Weekend</option></select></label><button class="pill">Book my visit</button></form><p class="ok" role="status" hidden></p></div></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js"}}</script>
+<script src="js/ui.js"></script>
+<script type="module" src="js/scene.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

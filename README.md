@@ -10,6 +10,7 @@ public/
   videos/         Preview clip (.mp4) + poster (.webp) for each project card
   roofing/        Summit Ridge Roofing: demo lead-generation site (static build)
   tree/           Greenline Tree Co.: demo lead-generation site (static build)
+  halden/         Halden Gym: concept gym site with live 3D (static, loads Three.js, GSAP and Lenis from jsDelivr)
 ```
 
 `vercel.json` serves `public/` as-is: no build step.
