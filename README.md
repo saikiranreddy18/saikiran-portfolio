@@ -10,6 +10,9 @@ public/
   videos/         Preview clip (.mp4) + poster (.webp) for each project card
   roofing/        Summit Ridge Roofing: demo lead-generation site (static build)
   tree/           Greenline Tree Co.: demo lead-generation site (static build)
+  waddle/         waddle: 3D ice cream concept brand site (static build)
+  pfft/           pfft: 3D canned soda concept brand site (static build)
+  hairpin/        Hairpin: 3D bicycle concept brand site (static build)
   halden/         Halden Gym: concept gym site with live 3D (static, loads Three.js, GSAP and Lenis from jsDelivr)
 ```
 
